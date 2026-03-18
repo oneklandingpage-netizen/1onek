@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ONEK | Landing Pages for ₱1,000</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        :root {
+            --dark: #0b131a;
+            --blue: #0077b6;
+            --cyan: #00b4d8;
+            --gold: #f39c12;
+            --light-bg: #f4f7f9;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: #333;
+            line-height: 1.6;
+            padding-bottom: 60px;
+            overflow-x: hidden;
+        }
+
+        /* ── NAVBAR ── */
+        .navbar {
+            background-color: var(--dark);
+            padding: 0 30px;
+            border-bottom: 3px solid var(--cyan);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 60px;
+        }
+
+        .nav-brand {
+            color: white;
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .nav-brand span {
+            color: var(--cyan);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #ccc;
+            text-decoration: none;
+            font-size: 13px;
+            letter-spacing: 1px;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--cyan);
+        }
+
+        /* ── HERO ── */
+        .hero {
+            background: linear-gradient(135deg, #023e8a 0%, #0b131a 60%, #0077b6 100%);
+            padding: 90px 20px 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 60% 40%, rgba(0,180,216,0.12) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(0,180,216,0.15);
+            border: 1px solid rgba(0,180,216,0.4);
+            color: var(--cyan);
+            font-size: 12px;
+            letter-spacing: 3px;
+            font-weight: 700;
+            padding: 6px 18px;
+            border-radius: 50px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 80px;
+            font-weight: 900;
+            color: white;
+            letter-spacing: -2px;
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .hero h1 span {
+            color: var(--cyan);
+        }
+
+        .hero .tagline {
+            font-size: 18px;
+            color: rgba(255,255,255,0.7);
+            letter-spacing: 4px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .hero .tagline strong {
+            color: var(--gold);
+        }
+
+        .hero .sub {
+            font-size: 15px;
+            color: rgba(255,255,255,0.5);
+            margin-bottom: 35px;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        /* ── BUTTONS ── */
+        .btn {
+            background: linear-gradient(45deg, var(--blue), var(--cyan));
+            color: white;
+            padding: 14px 35px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            display: inline-block;
+            text-decoration: none;
+            letter-spacing: 1px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 20px rgba(0,180,216,0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,180,216,0.5);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid rgba(255,255,255,0.4);
+            color: white;
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--cyan);
+            color: var(--cyan);
+            box-shadow: none;
+        }
+
+        /* ── CONTAINER ── */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .section-label {
+            text-align: center;
+            font-size: 11px;
+            letter-spacing: 4px;
+            font-weight: 700;
+            color: var(--cyan);
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .section-sub {
+            text-align: center;
+            color: #777;
+            margin-bottom: 50px;
+            font-size: 15px;
+        }
+
+        /* ── PORTFOLIO GRID ── */
+        .sample-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 20px;
+        }
+
+        .sample-card {
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            width: calc(33.333% - 18px);
+            min-width: 300px;
+        }
+
+        .sample-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+        }
+
+        .card-img {
+            height: 170px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-img.ecom   { background: linear-gradient(135deg, #0077b6, #00b4d8); }
+        .card-img.port   { background: linear-gradient(135deg, #023e8a, #0077b6); }
+        .card-img.service{ background: linear-gradient(135deg, #f39c12, #e67e22); }
+        .card-img.event  { background: linear-gradient(135deg, #6a0572, #a8238c); }
+        .card-img.resto  { background: linear-gradient(135deg, #1a7a4a, #27ae60); }
+        .card-img.promo  { background: linear-gradient(135deg, #c0392b, #e74c3c); }
+
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .card-img img.loaded {
+            opacity: 1;
+        }
+
+        .card-img .label-overlay {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(0,0,0,0.45);
+            color: white;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .card-body h4 {
+            font-size: 16px;
+            color: var(--dark);
+            margin-bottom: 6px;
+        }
+
+        .card-body p {
+            font-size: 13px;
+            color: #777;
+            margin-bottom: 14px;
+        }
+
+        .card-tag {
+            display: inline-block;
+            background: #e8f7fa;
+            color: var(--blue);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 20px;
+            letter-spacing: 1px;
+            margin-bottom: 14px;
+        }
+
+        .card-footer {
+            padding: 0 20px 20px;
+        }
+
+        .btn-card {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background: linear-gradient(45deg, var(--blue), var(--cyan));
+            color: white;
+            padding: 11px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 13px;
+            text-decoration: none;
+            letter-spacing: 1px;
+            transition: opacity 0.2s, transform 0.2s;
+        }
+
+        .btn-card:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        /* ── BENEFITS ── */
+        #why-us {
+            background: white;
+        }
+
+        .benefit-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+
+        .benefit-item {
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 12px;
+            background: var(--light-bg);
+            transition: background 0.3s;
+        }
+
+        .benefit-item:hover {
+            background: #e8f7fa;
+        }
+
+        .benefit-item .icon {
+            font-size: 42px;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .benefit-item h4 {
+            font-size: 16px;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .benefit-item p {
+            font-size: 13px;
+            color: #888;
+        }
+
+        /* ── PRICING ── */
+        #pricing {
+            background: linear-gradient(180deg, #f4f7f9 0%, #e8f4f8 100%);
+        }
+
+        .pricing-card {
+            background: white;
+            border-radius: 18px;
+            padding: 40px 35px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            max-width: 420px;
+            margin: 0 auto;
+            text-align: center;
+            border-top: 5px solid var(--cyan);
+            position: relative;
+        }
+
+        .pricing-badge {
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--gold);
+            color: white;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            padding: 5px 18px;
+            border-radius: 20px;
+        }
+
+        .pricing-amount {
+            font-size: 64px;
+            font-weight: 900;
+            color: var(--dark);
+            line-height: 1;
+            margin: 20px 0 5px;
+        }
+
+        .pricing-amount sup {
+            font-size: 28px;
+            vertical-align: super;
+        }
+
+        .pricing-period {
+            font-size: 13px;
+            color: #aaa;
+            margin-bottom: 25px;
+        }
+
+        .pricing-features {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 30px;
+        }
+
+        .pricing-features li {
+            padding: 9px 0;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 14px;
+            color: #555;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .pricing-features li::before {
+            content: '✓';
+            color: var(--cyan);
+            font-weight: 900;
+            flex-shrink: 0;
+        }
+
+        /* ── CONTACT ── */
+        .contact-card {
+            background: white;
+            padding: 50px 40px;
+            border-radius: 18px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.07);
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .contact-form input,
+        .contact-form textarea,
+        .contact-form select {
+            padding: 13px 16px;
+            border: 1.5px solid #e0e0e0;
+            border-radius: 8px;
+            width: 100%;
+            font-size: 14px;
+            transition: border-color 0.2s;
+            outline: none;
+            background: #fafafa;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus,
+        .contact-form select:focus {
+            border-color: var(--cyan);
+            background: white;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        /* ── FOOTER ── */
+        .footer {
+            background-color: var(--dark);
+            color: #aaa;
+            text-align: center;
+            padding: 16px 20px;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .social-icons a {
+            color: var(--cyan);
+            margin: 0 6px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 13px;
+            transition: opacity 0.2s;
+        }
+
+        .social-icons a:hover { opacity: 0.7; }
+
+        .divider {
+            border: 0;
+            height: 1px;
+            background: #e8ecef;
+            margin: 0;
+        }
+
+        /* ── HAMBURGER ── */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 5px;
+            background: none;
+            border: none;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: white;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        .hamburger.open span:nth-child(2) { opacity: 0; }
+        .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 768px) {
+            /* Navbar */
+            .navbar {
+                padding: 0 20px;
+                position: relative;
+                flex-wrap: wrap;
+                height: auto;
+                min-height: 60px;
+            }
+
+            .hamburger { display: flex; }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                gap: 0;
+                padding: 10px 0 15px;
+            }
+
+            .nav-links.open { display: flex; }
+
+            .nav-links li { width: 100%; }
+
+            .nav-links a {
+                display: block;
+                padding: 10px 0;
+                font-size: 13px;
+                border-bottom: 1px solid rgba(255,255,255,0.07);
+            }
+
+            /* Hero */
+            .hero { padding: 60px 20px 50px; }
+            .hero h1 { font-size: 56px; letter-spacing: -1px; }
+            .hero .tagline { font-size: 14px; letter-spacing: 2px; }
+            .hero .sub { font-size: 14px; }
+            .hero-badge { font-size: 10px; letter-spacing: 2px; padding: 5px 14px; }
+
+            /* Hero CTA buttons stack */
+            .hero-cta { flex-direction: column; align-items: center; width: 100%; }
+            .hero-cta .btn { width: 100%; max-width: 280px; text-align: center; }
+
+            /* Section titles */
+            .section-title { font-size: 26px; }
+            .section-sub { font-size: 14px; }
+
+            /* Cards full width */
+            .sample-card { width: 100%; min-width: unset; }
+
+            /* Benefits 2-column */
+            .benefit-grid { grid-template-columns: 1fr 1fr; }
+
+            /* Pricing */
+            .pricing-card { padding: 35px 20px; margin: 0 10px; }
+            .pricing-amount { font-size: 52px; }
+
+            /* Contact */
+            .contact-card { padding: 30px 20px; }
+            .form-row { grid-template-columns: 1fr; }
+
+            /* Container padding */
+            .container { padding: 40px 15px; }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 42px; }
+            .hero .tagline { font-size: 12px; letter-spacing: 1px; }
+            .section-title { font-size: 22px; }
+            .benefit-grid { grid-template-columns: 1fr; }
+            .pricing-amount { font-size: 44px; }
+            .pricing-card { margin: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-brand"><span>1</span>ONEK</div>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home" class="nav-close">HOME</a></li>
+            <li><a href="#portfolio" class="nav-close">PORTFOLIO</a></li>
+            <li><a href="#why-us" class="nav-close">SERVICES</a></li>
+            <li><a href="#pricing" class="nav-close">PRICING</a></li>
+            <li><a href="#contact" class="nav-close">CONTACT</a></li>
+        </ul>
+    </nav>
+
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        hamburger.addEventListener('click', function() {
+            hamburger.classList.toggle('open');
+            navLinks.classList.toggle('open');
+        });
+        document.querySelectorAll('.nav-close').forEach(function(link) {
+            link.addEventListener('click', function() {
+                hamburger.classList.remove('open');
+                navLinks.classList.remove('open');
+            });
+        });
+    </script>
+
+    <!-- HERO -->
+    <header class="hero" id="home">
+        <div class="hero-badge">PROFESSIONAL WEB DESIGN</div>
+        <h1><span>1</span>ONEK</h1>
+        <p class="tagline">LANDING PAGES FOR JUST <strong>₱1,000</strong></p>
+        <p class="sub">Get a clean, fast, and conversion-ready landing page for your business.</p>
+        <div class="hero-cta">
+            <a href="#portfolio" class="btn">VIEW SAMPLES</a>
+            <a href="#contact" class="btn btn-outline">GET STARTED</a>
+        </div>
+    </header>
+
+    <!-- PORTFOLIO -->
+    <div class="container" id="portfolio">
+        <p class="section-label">Our Work</p>
+        <h2 class="section-title">Sample Landing Pages</h2>
+        <p class="section-sub">Every page is crafted to look great and drive results for your specific niche.</p>
+
+        <div class="sample-grid">
+
+            <!-- ===== CARD 1 ===== -->
+            <div class="sample-card">
+                <div class="card-img ecom">
+                    <!-- Image: save your image file inside the "onek website" folder and update the src filename below -->
+                    <img src="card1.png" alt="James Dane Real Estate" loading="lazy" decoding="async" onload="this.classList.add('loaded')" onerror="this.style.display='none'">
+                    <span class="label-overlay">REAL ESTATE</span>
+                </div>
+                <div class="card-body">
+                    <h4>Realtor Page</h4>
+                    <!-- Edit description below -->
+                    <p>Perfect for showcasing Realtor Portfolio and Listings.</p>
+                </div>
+                <div class="card-footer">
+                    <a href="https://jamesdanerealtor.oneklandingpage.workers.dev/" target="_blank" class="btn-card">VIEW SAMPLE →</a>
+                </div>
+            </div>
+
+            <!-- ===== CARD 2 ===== -->
+            <div class="sample-card">
+                <div class="card-img port">
+                    <img src="card2.png" alt="SR Wellness Spa & Massage" loading="lazy" decoding="async" onload="this.classList.add('loaded')" onerror="this.style.display='none'">
+                    <span class="label-overlay">SPA & MASSAGE</span>
+                </div>
+                <div class="card-body">
+                    <h4>Health & Wellness</h4>
+                    <!-- Edit description below -->
+                    <p>Offer best deals and convert visitors into clients by driving immediate actions.</p>
+                </div>
+                <div class="card-footer">
+                    <a href="https://wellnessspa.oneklandingpage.workers.dev/" target="_blank" class="btn-card">VIEW SAMPLE →</a>
+                </div>
+            </div>
+
+            <!-- ===== CARD 3 ===== -->
+            <div class="sample-card">
+                <div class="card-img service">
+                    <img src="card3.png" alt="Medical / Healthcare" loading="lazy" decoding="async" onload="this.classList.add('loaded')" onerror="this.style.display='none'">
+                    <span class="label-overlay">HEALTHCARE</span>
+                </div>
+                <div class="card-body">
+                    <h4>Healthcare Professionals</h4>
+                    <!-- Edit description below -->
+                    <p>Focused on getting clients, and to call or message you directly.</p>
+                </div>
+                <div class="card-footer">
+                    <a href="https://medical.oneklandingpage.workers.dev/" target="_blank" class="btn-card">VIEW SAMPLE →</a>
+                </div>
+            </div>
+
+            <!-- ===== CARD 4 ===== -->
+            <div class="sample-card">
+                <div class="card-img event">
+                    <img src="card4.png" alt="HBR Furniture Shop" loading="lazy" decoding="async" onload="this.classList.add('loaded')" onerror="this.style.display='none'">
+                    <span class="label-overlay">FURNITURE</span>
+                </div>
+                <div class="card-body">
+                    <h4>Furniture Shop</h4>
+                    <!-- Edit description below -->
+                    <p>Showcase your handcrafted furniture and let customers place custom orders directly.</p>
+                </div>
+                <div class="card-footer">
+                    <a href="https://hbrfurnitureshop.netlify.app/" target="_blank" class="btn-card">VIEW SAMPLE →</a>
+                </div>
+            </div>
+
+            <!-- ===== CARD 5 ===== -->
+            <div class="sample-card">
+                <div class="card-img resto">
+                    <img src="card5.png" alt="Digital Business Card" loading="lazy" decoding="async" onload="this.classList.add('loaded')" onerror="this.style.display='none'">
+                    <span class="label-overlay">VIRTUAL BCARD</span>
+                </div>
+                <div class="card-body">
+                    <h4>Digital Business Card</h4>
+                    <!-- Edit description below -->
+                    <p>A sleek digital business card to share your contact and connect instantly.</p>
+                </div>
+                <div class="card-footer">
+                    <a href="https://jamesdanebcard.netlify.app/" target="_blank" class="btn-card">VIEW SAMPLE →</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- WHY ONEK -->
+    <section id="why-us">
+        <div class="container">
+            <p class="section-label">Why Us</p>
+            <h2 class="section-title">Why Choose ONEK?</h2>
+            <p class="section-sub">We keep it simple, fast, and effective — so you can focus on running your business.</p>
+            <div class="benefit-grid">
+                <div class="benefit-item">
+                    <span class="icon">💸</span>
+                    <h4>Affordable</h4>
+                    <p>Premium quality at just ₱1,000. No hidden fees, no surprises.</p>
+                </div>
+                <div class="benefit-item">
+                    <span class="icon">⚡</span>
+                    <h4>Fast Turnaround</h4>
+                    <p>Your page delivered within 7 days after all info is provided.</p>
+                </div>
+                <div class="benefit-item">
+                    <span class="icon">📱</span>
+                    <h4>Mobile-Ready</h4>
+                    <p>Every page is fully responsive and looks great on any device.</p>
+                </div>
+                <div class="benefit-item">
+                    <span class="icon">📈</span>
+                    <h4>Converts</h4>
+                    <p>Designed with clear call-to-actions to turn visitors into buyers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- PRICING -->
+    <section id="pricing">
+        <div class="container">
+            <p class="section-label">Pricing</p>
+            <h2 class="section-title">Simple. Transparent. Affordable.</h2>
+            <p class="section-sub">One flat rate. Everything included.</p>
+
+            <div class="pricing-card">
+                <div class="pricing-badge">MOST POPULAR</div>
+                <p style="color:#888; font-size:13px; margin-top:10px;">STARTER PACKAGE</p>
+                <div class="pricing-amount"><sup>₱</sup>1,000</div>
+                <p class="pricing-period">monthly payment</p>
+                <ul class="pricing-features">
+                    <li>1 Custom-Designed Landing Page</li>
+                    <li>Mobile & Desktop Responsive</li>
+                    <li>Contact Form Integration</li>
+                    <li>Up to 3 Sections</li>
+                    <li>2 Free Revisions</li>
+                    <li>Delivered as HTML File or Hosted Link</li>
+                    <li>Turnaround: 7 Days</li>
+                </ul>
+                <a href="#contact" class="btn" style="width:100%; text-align:center; display:block;">ORDER NOW</a>
+            </div>
+        </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- CONTACT -->
+    <div class="container" id="contact">
+        <p class="section-label">Get In Touch</p>
+        <h2 class="section-title">Ready to Get Started?</h2>
+        <p class="section-sub">Fill out the form below and we'll get back to you within 24 hours.</p>
+
+        <div class="contact-card">
+            <form class="contact-form" id="inquiryForm" action="https://api.web3forms.com/submit" method="POST">
+
+                <!-- Web3Forms Config -->
+                <!-- STEP 1: Replace 206eb7c9-c5c8-4387-8ad5-33b3894a4b82 with your Web3Forms access key -->
+                <!-- Register at https://web3forms.com using oneklandingpage@gmail.com -->
+                <input type="hidden" name="access_key" value="206eb7c9-c5c8-4387-8ad5-33b3894a4b82">
+                <input type="hidden" name="subject" value="New Inquiry - ONEK Landing Pages">
+                <input type="hidden" name="from_name" value="ONEK Website">
+                <input type="hidden" name="replyto" value="oneklandingpage@gmail.com">
+                <!-- Honeypot spam protection -->
+                <input type="checkbox" name="botcheck" style="display:none;">
+
+                <div class="form-row">
+                    <input type="text" name="name" placeholder="Full Name" required>
+                    <input type="tel" name="phone" placeholder="Phone / Viber / WhatsApp">
+                </div>
+                <input type="email" name="email" placeholder="Email Address" required>
+                <select name="page_type" required>
+                    <option value="" disabled selected>Page Type (What do you need?)</option>
+                    <option>E-Commerce / Product Page</option>
+                    <option>Portfolio / Personal Brand</option>
+                    <option>Service / Lead Generation</option>
+                    <option>Event / Registration</option>
+                    <option>Restaurant / Food Business</option>
+                    <option>Promo / Sale Campaign</option>
+                    <option>Other</option>
+                </select>
+                <textarea name="message" placeholder="Tell us about your business — what do you sell, who is your audience, any specific requests?" rows="4"></textarea>
+
+                <button type="submit" class="btn" style="width:100%;" id="submitBtn">SEND INQUIRY →</button>
+
+                <!-- Success / Error messages -->
+                <div id="formSuccess" style="display:none; text-align:center; padding:14px; background:#e8f7fa; border-radius:8px; color:#0077b6; font-weight:600;">
+                    ✅ Message sent! We'll get back to you within 24 hours.
+                </div>
+                <div id="formError" style="display:none; text-align:center; padding:14px; background:#fdecea; border-radius:8px; color:#c0392b; font-weight:600;">
+                    ❌ Something went wrong. Please try again or message us directly.
+                </div>
+            </form>
+        </div>
+
+        <script>
+            const form = document.getElementById('inquiryForm');
+            const submitBtn = document.getElementById('submitBtn');
+            const successMsg = document.getElementById('formSuccess');
+            const errorMsg = document.getElementById('formError');
+
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'SENDING...';
+                successMsg.style.display = 'none';
+                errorMsg.style.display = 'none';
+
+                const formData = new FormData(form);
+
+                fetch('https://api.web3forms.com/submit', {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.success) {
+                        successMsg.style.display = 'block';
+                        form.reset();
+                    } else {
+                        errorMsg.style.display = 'block';
+                    }
+                })
+                .catch(() => {
+                    errorMsg.style.display = 'block';
+                })
+                .finally(() => {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'SEND INQUIRY →';
+                });
+            });
+        </script>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <span>&copy; 2026 ONEK Landing Pages</span>
+    </footer>
+
+</body>
+</html>
